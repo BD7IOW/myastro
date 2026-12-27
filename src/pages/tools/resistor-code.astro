@@ -1,0 +1,186 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="Resistor color code" description="Decode 4- and 5-band resistor color codes with a live preview and tolerance.">
+	<section class="page-hero">
+		<div class="container">
+			<p class="kicker">Tool</p>
+			<h1>Resistor color code</h1>
+			<p>Click a color for each band. The resistance and tolerance update live.</p>
+		</div>
+	</section>
+
+	<section class="section section--tight">
+		<div class="container tool-shell">
+			<div class="tool-panel">
+				<h2>Decode</h2>
+				<div class="field">
+					<label>Number of bands</label>
+					<div class="seg" style="display: flex; gap: 8px">
+						<button type="button" class="btn btn--ghost btn--sm" data-bands="4">4-band</button>
+						<button type="button" class="btn btn--ghost btn--sm" data-bands="5">5-band</button>
+					</div>
+				</div>
+				<div id="bands"></div>
+				<div class="result">
+					<div id="resistor-visual" style="margin-bottom: 16px"></div>
+					<div id="resistor-value" class="result--empty">Select a color for each band.</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.seg .btn[aria-pressed='true'] {
+		border-color: var(--accent);
+		color: var(--accent);
+		background: var(--accent-soft);
+	}
+</style>
+
+<script>
+	const DIGITS = [
+		{ name: 'Black', hex: '#1b1b1b', v: 0 },
+		{ name: 'Brown', hex: '#8b4513', v: 1 },
+		{ name: 'Red', hex: '#d32f2f', v: 2 },
+		{ name: 'Orange', hex: '#f57c00', v: 3 },
+		{ name: 'Yellow', hex: '#fbc02d', v: 4 },
+		{ name: 'Green', hex: '#388e3c', v: 5 },
+		{ name: 'Blue', hex: '#1976d2', v: 6 },
+		{ name: 'Violet', hex: '#7b1fa2', v: 7 },
+		{ name: 'Grey', hex: '#757575', v: 8 },
+		{ name: 'White', hex: '#f5f5f5', v: 9 },
+	];
+	const MULTIPLIERS = [
+		{ name: '×0.1 Ω (gold)', hex: '#c9a227', m: 0.1 },
+		{ name: '×1 Ω (black)', hex: '#1b1b1b', m: 1 },
+		{ name: '×10 Ω (brown)', hex: '#8b4513', m: 10 },
+		{ name: '×100 Ω (red)', hex: '#d32f2f', m: 100 },
+		{ name: '×1 kΩ (orange)', hex: '#f57c00', m: 1e3 },
+		{ name: '×10 kΩ (yellow)', hex: '#fbc02d', m: 1e4 },
+		{ name: '×100 kΩ (green)', hex: '#388e3c', m: 1e5 },
+		{ name: '×1 MΩ (blue)', hex: '#1976d2', m: 1e6 },
+		{ name: '×10 MΩ (violet)', hex: '#7b1fa2', m: 1e7 },
+	];
+	const TOLERANCES = [
+		{ name: '±1% (brown)', hex: '#8b4513', t: 1 },
+		{ name: '±2% (red)', hex: '#d32f2f', t: 2 },
+		{ name: '±0.5% (green)', hex: '#388e3c', t: 0.5 },
+		{ name: '±0.25% (blue)', hex: '#1976d2', t: 0.25 },
+		{ name: '±0.1% (violet)', hex: '#7b1fa2', t: 0.1 },
+		{ name: '±5% (gold)', hex: '#c9a227', t: 5 },
+		{ name: '±10% (silver)', hex: '#9aa7b5', t: 10 },
+	];
+
+	const bandsEl = document.getElementById('bands');
+	const visualEl = document.getElementById('resistor-visual');
+	const valueEl = document.getElementById('resistor-value');
+
+	let bandCount = 4;
+	let sel = [1, 0, 3, 5, 0];
+
+	const optionLists = () =>
+		bandCount === 4
+			? [DIGITS, DIGITS, MULTIPLIERS, TOLERANCES]
+			: [DIGITS, DIGITS, DIGITS, MULTIPLIERS, TOLERANCES];
+
+	const bandLabel = (i) => {
+		const n4 = ['Band 1 · digit', 'Band 2 · digit', 'Band 3 · multiplier', 'Band 4 · tolerance'];
+		const n5 = ['Band 1 · digit', 'Band 2 · digit', 'Band 3 · digit', 'Band 4 · multiplier', 'Band 5 · tolerance'];
+		return bandCount === 4 ? n4[i] : n5[i];
+	};
+
+	const fmt = (ohms) => {
+		if (ohms >= 1e6) return (ohms / 1e6).toFixed(2).replace(/\.?0+$/, '') + ' MΩ';
+		if (ohms >= 1e3) return (ohms / 1e3).toFixed(2).replace(/\.?0+$/, '') + ' kΩ';
+		return ohms.toFixed(2).replace(/\.?0+$/, '') + ' Ω';
+	};
+
+	function renderBands() {
+		const lists = optionLists();
+		bandsEl.innerHTML = '';
+		lists.forEach((list, bi) => {
+			const field = document.createElement('div');
+			field.className = 'field';
+			const label = document.createElement('label');
+			label.textContent = bandLabel(bi);
+			field.appendChild(label);
+			const sw = document.createElement('div');
+			sw.className = 'swatches';
+			list.forEach((c, ci) => {
+				const b = document.createElement('button');
+				b.type = 'button';
+				b.className = 'swatch';
+				b.style.background = c.hex;
+				b.title = c.name;
+				b.setAttribute('aria-pressed', String(sel[bi] === ci));
+				b.addEventListener('click', () => {
+					sel[bi] = ci;
+					update();
+				});
+				sw.appendChild(b);
+			});
+			field.appendChild(sw);
+			bandsEl.appendChild(field);
+		});
+	}
+
+	function renderVisual(bands) {
+		const body = document.createElement('div');
+		body.className = 'resistor__body';
+		bands.forEach((c, i) => {
+			const band = document.createElement('span');
+			band.className = 'resistor__band';
+			band.style.background = c.hex;
+			if (i === bands.length - 1) band.style.marginLeft = '8px';
+			body.appendChild(band);
+		});
+		const wrap = document.createElement('div');
+		wrap.className = 'resistor';
+		const leadL = document.createElement('span');
+		leadL.className = 'resistor__lead';
+		const leadR = document.createElement('span');
+		leadR.className = 'resistor__lead';
+		wrap.appendChild(leadL);
+		wrap.appendChild(body);
+		wrap.appendChild(leadR);
+		visualEl.innerHTML = '';
+		visualEl.appendChild(wrap);
+	}
+
+	function update() {
+		const lists = optionLists();
+		const bands = lists.map((l, i) => l[sel[i]]);
+		let value;
+		let tol;
+		if (bandCount === 4) {
+			value = (bands[0].v * 10 + bands[1].v) * bands[2].m;
+			tol = bands[3].t;
+		} else {
+			value = (bands[0].v * 100 + bands[1].v * 10 + bands[2].v) * bands[3].m;
+			tol = bands[4].t;
+		}
+		valueEl.classList.remove('result--empty');
+		valueEl.innerHTML = `<span class="val">${fmt(value)}</span> <span class="unit">±${tol}%</span>`;
+		renderVisual(bands);
+		renderBands();
+	}
+
+	document.querySelectorAll('.seg .btn').forEach((btn) => {
+		const onToggle = () => {
+			bandCount = Number(btn.dataset.bands);
+			sel = bandCount === 4 ? [1, 0, 3, 5, 0] : [1, 0, 0, 3, 5];
+			document.querySelectorAll('.seg .btn').forEach((x) =>
+				x.setAttribute('aria-pressed', String(x === btn))
+			);
+			update();
+		};
+		btn.addEventListener('click', onToggle);
+		if (btn.dataset.bands === '4') btn.setAttribute('aria-pressed', 'true');
+	});
+
+	update();
+</script>
+

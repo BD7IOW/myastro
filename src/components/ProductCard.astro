@@ -1,0 +1,27 @@
+---
+import Board from './Board.astro';
+import { STATUS, type Product } from '../data/products';
+
+interface Props {
+	product: Product;
+}
+
+const { product } = Astro.props;
+const st = STATUS[product.status];
+---
+
+<a class="card product-card" href={`/products/${product.slug}/`}>
+	<div class="product-card__media">
+		<Board codename={product.codename} color={product.boardColor} label={product.name} />
+	</div>
+	<div class="product-card__meta">
+		<span class={`badge ${st.cls}`}><span class="dot"></span>{st.label}</span>
+		<span class="product-card__price">{product.price}</span>
+	</div>
+	<h3>{product.name}</h3>
+	<p>{product.tagline}</p>
+	<div class="card__foot">
+		<span class="mono accent" style="font-size: 0.85rem">View details <span class="arrow">→</span></span>
+	</div>
+</a>
+

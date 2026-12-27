@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const tools = [
+	{
+		title: 'Resistor color code',
+		desc: 'Decode 4- and 5-band resistors, with a live resistor preview and tolerance.',
+		href: '/tools/resistor-code/',
+	},
+	{
+		title: 'Voltage divider',
+		desc: 'Solve Vout from R1/R2, or back-solve the exact resistor value you need.',
+		href: '/tools/voltage-divider/',
+	},
+	{
+		title: 'LED resistor',
+		desc: 'Choose the right current-limiting resistor for any LED, with power and E24 value.',
+		href: '/tools/led-resistor/',
+	},
+];
+---
+
+<Base title="Tools" description="Free browser-based electronics calculators — resistor codes, voltage dividers, LED resistors. No signup, no backend.">
+	<section class="page-hero">
+		<div class="container">
+			<p class="kicker">Tools</p>
+			<h1>Small tools. Zero backend.</h1>
+			<p>
+				A few utilities I reach for while prototyping, now on the web. Everything runs
+				locally in your browser — nothing is uploaded, nothing is tracked.
+			</p>
+		</div>
+	</section>
+
+	<section class="section section--tight">
+		<div class="container">
+			<div class="grid grid--3">
+				{tools.map((t, i) => (
+					<a class="card" href={t.href}>
+						<div class="card__icon" style="color: var(--accent)">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								{i === 0 && <path d="M4 12h2l2-6 4 12 4-12 2 6h2"></path>}
+								{i === 1 && <><path d="M5 8V4h14v4M5 20v-4h14v4"></path><path d="M4 12h16"></path></>}
+								{i === 2 && <><path d="M7 2l7 9H8l-1 11-6-9h6z"></path><path d="M18 3v6M15 6h6"></path></>}
+							</svg>
+						</div>
+						<h3>{t.title}</h3>
+						<p>{t.desc}</p>
+						<div class="card__foot">
+							<span class="mono accent" style="font-size: 0.85rem">Open tool <span class="arrow">→</span></span>
+						</div>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+</Base>
+

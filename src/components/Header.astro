@@ -1,0 +1,31 @@
+---
+import { SITE, NAV } from '../site.config';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => {
+	if (href.startsWith('#')) return false;
+	return href !== '/' && path.startsWith(href.replace(/\/+$/, ''));
+};
+---
+
+<header class="site-header">
+	<div class="site-header__inner">
+		<a class="brand" href="/">
+			<span class="brand__mark" style="color: var(--accent)">
+				<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"></rect>
+					<circle cx="8" cy="8" r="1.7" fill="currentColor"></circle>
+					<circle cx="16" cy="16" r="1.7" fill="currentColor"></circle>
+					<path d="M8 8 H12 V16 H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+				</svg>
+			</span>
+			<span>{SITE.wordmark}</span><span class="brand__cursor"></span>
+		</a>
+		<nav class="site-nav" aria-label="Main navigation">
+			{NAV.map((item) => (
+				<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+			))}
+		</nav>
+	</div>
+</header>
+

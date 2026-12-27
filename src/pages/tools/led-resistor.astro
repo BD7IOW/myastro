@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="LED resistor" description="Calculate the right current-limiting resistor for any LED, with power dissipation and nearest E24 value.">
+	<section class="page-hero">
+		<div class="container">
+			<p class="kicker">Tool</p>
+			<h1>LED resistor</h1>
+			<p>Pick a safe current-limiting resistor for a single LED or a series string.</p>
+		</div>
+	</section>
+
+	<section class="section section--tight">
+		<div class="container tool-shell">
+			<div class="tool-panel">
+				<h2>Calculate</h2>
+				<div class="field"><label>Supply voltage Vs <span class="hint">(V)</span></label><input id="vs" class="input" type="number" value="5" step="any"></div>
+				<div class="field"><label>LED forward voltage Vf <span class="hint">(V)</span></label><input id="vf" class="input" type="number" value="2" step="any"></div>
+				<div class="field"><label>LED current <span class="hint">(mA)</span></label><input id="if" class="input" type="number" value="20" step="any"></div>
+				<div class="field"><label>LEDs in series <span class="hint">(n)</span></label><input id="n" class="input" type="number" value="1" step="1" min="1"></div>
+				<div class="result" id="out"></div>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<script>
+	const E24 = [1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1];
+
+	const fmt = (ohms) => {
+		if (!isFinite(ohms) || ohms <= 0) return '—';
+		if (ohms >= 1e6) return (ohms / 1e6).toFixed(2).replace(/\.?0+$/, '') + ' MΩ';
+		if (ohms >= 1e3) return (ohms / 1e3).toFixed(2).replace(/\.?0+$/, '') + ' kΩ';
+		return ohms.toFixed(2).replace(/\.?0+$/, '') + ' Ω';
+	};
+
+	const nearestE24 = (target) => {
+		if (!isFinite(target) || target <= 0) return null;
+		const exp = Math.floor(Math.log10(target));
+		const base = target / Math.pow(10, exp);
+		let best = E24[0];
+		let bd = Infinity;
+		for (const v of E24) {
+			const d = Math.abs(v - base);
+			if (d < bd) { bd = d; best = v; }
+		}
+		return best * Math.pow(10, exp);
+	};
+
+	const num = (id) => parseFloat(document.getElementById(id).value);
+
+	function calc() {
+		const vs = num('vs');
+		const vf = num('vf');
+		const iLed = num('if') / 1000;
+		const n = Math.max(1, Math.round(num('n') || 1));
+		const out = document.getElementById('out');
+
+		if (![vs, vf, iLed].every(isFinite) || iLed <= 0) {
+			out.innerHTML = '<span class="result--empty">Enter valid values.</span>';
+			return;
+		}
+		const vDrop = vs - n * vf;
+		if (vDrop <= 0) {
+			out.innerHTML =
+				`<div class="dim" style="font-size:0.9rem">Supply voltage is too low for ${n} LED${n > 1 ? 's' : ''} (${vf} V each).</div>` +
+				`<div class="dim" style="font-size:0.85rem">Needed: ≥ ${(n * vf).toFixed(2)} V. Increase Vs or reduce LEDs.</div>`;
+			return;
+		}
+		const r = vDrop / iLed;
+		const nearest = nearestE24(r);
+		const iActual = nearest ? vDrop / nearest : null;
+		const p = iActual ? iActual * iActual * nearest : null;
+		out.innerHTML =
+			`<div>R = <span class="val">${fmt(r)}</span></div>` +
+			(nearest
+				? `<div class="dim" style="font-size:0.85rem">Nearest E24: ${fmt(nearest)} → ${(iActual * 1000).toFixed(1)} mA actual</div>`
+				: '') +
+			(p
+				? `<div class="dim" style="font-size:0.85rem">Power: ${(p * 1000).toFixed(1)} mW → use a ≥ ${Math.ceil(p * 2000)} mW (${(Math.ceil(p * 2000) / 1000).toFixed(1)} W) resistor</div>`
+				: '');
+	}
+
+	['vs', 'vf', 'if', 'n'].forEach((id) => document.getElementById(id).addEventListener('input', calc));
+	calc();
+</script>
+

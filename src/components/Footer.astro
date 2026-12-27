@@ -1,0 +1,47 @@
+---
+import { SITE } from '../site.config';
+---
+
+<footer class="site-footer">
+	<div class="container site-footer__inner">
+		<div class="site-footer__top">
+			<div>
+				<p class="mono" style="margin: 0 0 8px">{SITE.wordmark}<span class="brand__cursor"></span></p>
+				<p class="dim" style="max-width: 30em; margin: 0; font-size: 0.9rem">{SITE.tagline}</p>
+				<p class="faint" style="margin: 12px 0 0; font-size: 0.82rem">{SITE.location} · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+			</div>
+			<div class="site-footer__cols">
+				<div>
+					<h4>Explore</h4>
+					<ul>
+						<li><a href="/products/">Products</a></li>
+						<li><a href="/docs/">Docs</a></li>
+						<li><a href="/tools/">Tools</a></li>
+						<li><a href="/#about">About</a></li>
+					</ul>
+				</div>
+				<div>
+					<h4>Buying</h4>
+					<ul>
+						<li><a href="/docs/payment-shipping/">Payment & shipping</a></li>
+						<li><a href="/docs/refund-policy/">Refund policy</a></li>
+						<li><a href={SITE.paypal} target="_blank" rel="noopener">PayPal</a></li>
+					</ul>
+				</div>
+				<div>
+					<h4>Elsewhere</h4>
+					<ul>
+						<li><a href={SITE.github} target="_blank" rel="noopener">GitHub</a></li>
+						<li><a href={SITE.twitter} target="_blank" rel="noopener">X / Twitter</a></li>
+						<li><a href={`mailto:${SITE.email}`}>Email</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="site-footer__legal">
+			<span>© {new Date().getFullYear()} {SITE.brand}. All rights reserved.</span>
+			<span>Built by one person · no trackers · no cookies</span>
+		</div>
+	</div>
+</footer>
+

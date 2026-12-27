@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { PRODUCTS } from '../../data/products';
+---
+
+<Base title="Products" description="Open hardware dev boards, test tools, and sensor breakouts — designed and shipped by one independent engineer.">
+	<section class="page-hero">
+		<div class="container">
+			<p class="kicker">Products</p>
+			<h1>Hardware worth hacking.</h1>
+			<p>
+				A small, focused lineup. Every product ships with schematics, pinouts, BOMs, and
+				example firmware — and is available to pre-order or buy directly.
+			</p>
+		</div>
+	</section>
+
+	<section class="section section--tight">
+		<div class="container">
+			<div class="grid grid--3">
+				{PRODUCTS.map((p) => <ProductCard product={p} />)}
+			</div>
+		</div>
+	</section>
+</Base>
+

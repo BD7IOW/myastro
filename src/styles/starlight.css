@@ -1,0 +1,61 @@
+/* =====================================================================
+   Starlight overrides — force the dark engineering palette so the
+   /docs section matches the marketing pages. Fonts are loaded via the
+   package @imports (Vite resolves bare specifiers in CSS).
+   ===================================================================== */
+
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+	--sl-font: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--sl-font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #dbe4ef;
+	--sl-color-gray-2: #aab6c5;
+	--sl-color-gray-3: #8b98a8;
+	--sl-color-gray-4: #4b5a6e;
+	--sl-color-gray-5: #232e3d;
+	--sl-color-gray-6: #141c28;
+	--sl-color-gray-7: #10161f;
+	--sl-color-black: #0a0d12;
+
+	--sl-color-accent-low: #0b2a33;
+	--sl-color-accent: #22d3ee;
+	--sl-color-accent-high: #67e8f9;
+
+	--sl-color-bg: #0a0d12;
+	--sl-color-bg-nav: #0a0d12;
+	--sl-color-bg-sidebar: #0d1118;
+	--sl-color-bg-inline-code: #10161f;
+
+	--sl-color-text: #dbe4ef;
+	--sl-color-text-invert: #04222a;
+	--sl-color-text-accent: #22d3ee;
+
+	--sl-color-hairline: #1c2634;
+	--sl-color-hairline-light: #1c2634;
+	--sl-color-hairline-shade: #2b3a4e;
+}
+
+/* Slightly widen content and keep the mono personality in headings. */
+:root { --sl-content-width: 46rem; }
+
+.sl-container {
+	font-family: var(--sl-font);
+}
+
+/* Subtle blueprint grid behind docs, matching the marketing pages. */
+body {
+	background-color: var(--sl-color-bg);
+}
+
+/* Starlight's accent links look better in the teal we use. */
+.sl-link, a[href] { }
+
+/* Keep code blocks on-theme. */
+.expressive-code .frame { border-radius: 10px; }
+

@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import Board from '../../components/Board.astro';
+import { PRODUCTS, STATUS, type Product } from '../../data/products';
+import { SITE } from '../../site.config';
+
+export function getStaticPaths() {
+	return PRODUCTS.map((product) => ({
+		params: { slug: product.slug },
+		props: { product },
+	}));
+}
+
+const { product } = Astro.props as { product: Product };
+const st = STATUS[product.status];
+const isNotify = product.status === 'notify';
+const buyHref = isNotify
+	? `mailto:${SITE.email}?subject=${encodeURIComponent(`Notify me: ${product.name}`)}&body=${encodeURIComponent(`Please notify me when ${product.name} is available.`)}`
+	: SITE.paypal;
+---
+
+<Base title={product.name} description={product.summary}>
+	<section class="page-hero">
+		<div class="container">
+			<div class="product-hero">
+				<div class="product-hero__media">
+					<Board codename={product.codename} color={product.boardColor} label={product.name} />
+				</div>
+				<div>
+					<div class="product-card__meta">
+						<span class={`badge ${st.cls}`}><span class="dot"></span>{st.label}</span>
+						<span class="badge badge--info"><span class="dot"></span>{product.category}</span>
+					</div>
+					<h1>{product.name}</h1>
+					<p class="dim" style="font-size: 1.05rem">{product.tagline}</p>
+					<p class="dim">{product.summary}</p>
+
+					<div class="buy-box">
+						<p class="faint" style="margin: 0">Price</p>
+						<div class="buy-box__price">{product.price}</div>
+						<div class="buy-box__note">{product.priceNote}</div>
+						<a class="btn btn--primary" href={buyHref} target={isNotify ? undefined : '_blank'} rel={isNotify ? undefined : 'noopener'}>
+							{product.buyLabel} <span class="arrow">→</span>
+						</a>
+						<a class="btn btn--ghost" href={product.docPath}>Read the docs</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section--tight">
+		<div class="container product-sections">
+			<section>
+				<h2>Features</h2>
+				<ul class="features">
+					{product.features.map((f) => <li>{f}</li>)}
+				</ul>
+			</section>
+
+			<section>
+				<h2>Specifications</h2>
+				<div class="table-wrap">
+					<table class="spec">
+						<tbody>
+							{product.specs.map(([k, v]) => (
+								<tr><th>{k}</th><td>{v}</td></tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section>
+				<h2>Interfaces & pinout</h2>
+				<div class="table-wrap">
+					<table class="spec">
+						<tbody>
+							{product.pinout.map(([k, v]) => (
+								<tr><th class="mono">{k}</th><td>{v}</td></tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section>
+				<h2>BOM / key components</h2>
+				<div class="table-wrap">
+					<table class="spec">
+						<tbody>
+							{product.bom.map(([k, v]) => (
+								<tr><th>{k}</th><td>{v}</td></tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section>
+				<h2>Known limitations</h2>
+				<ul class="features">
+					{product.limitations.map((l) => <li>{l}</li>)}
+				</ul>
+			</section>
+		</div>
+	</section>
+</Base>
+

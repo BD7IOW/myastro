@@ -1,0 +1,52 @@
+---
+interface Props {
+	codename: string;
+	color?: string;
+	label?: string;
+}
+
+const { codename, color = '#14432f', label = 'DEV BOARD' } = Astro.props;
+const gid = `g-${codename}`;
+const topPads = Array.from({ length: 8 }, (_, i) => 40 + i * 46);
+const botPads = Array.from({ length: 8 }, (_, i) => 40 + i * 46);
+const leftPads = Array.from({ length: 5 }, (_, i) => 45 + i * 40);
+const rightPads = Array.from({ length: 5 }, (_, i) => 45 + i * 40);
+const pins = Array.from({ length: 6 }, (_, i) => i);
+---
+
+<svg viewBox="0 0 400 250" role="img" aria-label={`${label} printed circuit board illustration`} xmlns="http://www.w3.org/2000/svg">
+	<defs>
+		<linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color={color}></stop>
+			<stop offset="1" stop-color="#0b0f14"></stop>
+		</linearGradient>
+	</defs>
+
+	<rect x="20" y="22" width="360" height="206" rx="16" fill={`url(#${gid})`} stroke="#2b3a4e" stroke-width="2"></rect>
+	<rect x="33" y="35" width="334" height="180" rx="10" fill="none" stroke="#3b4f66" stroke-width="1" stroke-dasharray="5 5"></rect>
+
+	{topPads.map((x) => <rect x={x} y="14" width="14" height="10" rx="2" fill="#d7b56a"></rect>)}
+	{botPads.map((x) => <rect x={x} y="226" width="14" height="10" rx="2" fill="#d7b56a"></rect>)}
+	{leftPads.map((y) => <rect x="12" y={y} width="10" height="14" rx="2" fill="#d7b56a"></rect>)}
+	{rightPads.map((y) => <rect x="378" y={y} width="10" height="14" rx="2" fill="#d7b56a"></rect>)}
+
+	<path d="M27 40 L60 40 L60 96 L96 96" fill="none" stroke="#22d3ee" stroke-width="1.4" opacity="0.55"></path>
+	<path d="M47 26 L47 40 L150 40 L150 96" fill="none" stroke="#22d3ee" stroke-width="1.2" opacity="0.45"></path>
+	<path d="M304 26 L304 96" fill="none" stroke="#34d399" stroke-width="1.2" opacity="0.5"></path>
+	<path d="M373 90 L340 90 L340 96" fill="none" stroke="#22d3ee" stroke-width="1.4" opacity="0.55"></path>
+	<path d="M360 226 L360 180 L304 180" fill="none" stroke="#34d399" stroke-width="1.2" opacity="0.5"></path>
+
+	<rect x="148" y="96" width="104" height="104" rx="8" fill="#0f141c" stroke="#22d3ee" stroke-width="1.5"></rect>
+	{pins.map((i) => <rect x={158 + i * 16} y="90" width="4" height="6" fill="#67e8f9"></rect>)}
+	{pins.map((i) => <rect x={158 + i * 16} y="200" width="4" height="6" fill="#67e8f9"></rect>)}
+	{pins.map((i) => <rect x="142" y={106 + i * 16} width="6" height="4" fill="#67e8f9"></rect>)}
+	{pins.map((i) => <rect x="252" y={106 + i * 16} width="6" height="4" fill="#67e8f9"></rect>)}
+	<circle cx="200" cy="120" r="2.5" fill="#22d3ee"></circle>
+	<text x="200" y="152" text-anchor="middle" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="21" fill="#9be8f5" letter-spacing="2">{codename}</text>
+
+	<text x="200" y="215" text-anchor="middle" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="11" fill="#5c7f9c" letter-spacing="4">{label}</text>
+
+	<circle cx="338" cy="60" r="4" fill="#34d399"></circle>
+	<circle cx="338" cy="60" r="7" fill="#34d399" opacity="0.25"></circle>
+</svg>
+
