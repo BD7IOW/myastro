@@ -1,5 +1,5 @@
 {
-  "name": "tinybyte-labs",
+  "name": "micro-circuits-studio",
   "type": "module",
   "version": "0.1.0",
   "description": "Independent hardware studio site — Astro + Starlight, deployed on Cloudflare Pages.",

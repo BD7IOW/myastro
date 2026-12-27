@@ -10,7 +10,7 @@ export default defineConfig({
 	compressHTML: true,
 	integrations: [
 		starlight({
-			title: 'Docs',
+			title: SITE.brand,
 			description: `Documentation for ${SITE.brand} products.`,
 			disable404Route: true,
 			logo: { src: './src/assets/logo.svg' },

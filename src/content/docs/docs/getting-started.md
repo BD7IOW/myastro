@@ -10,13 +10,13 @@ pinouts, a bill of materials, and known limitations — so you know exactly what
 
 ## 2. Reserve or buy
 
-- **In stock** — use the PayPal link on the product page and I'll ship within a few days.
+- **In stock** — use the PayPal link on the product page and it ships within a few days.
 - **Pre-order** — pay a small, fully-refundable deposit via PayPal to reserve a unit from the
   next batch.
 - **Coming soon** — use **Notify me** to be emailed at launch.
 
-There's no cart and no account. You pay, I see the order (and your shipping address) in PayPal,
-and I pack and ship each parcel by hand.
+There's no cart and no account. You pay, the order (and shipping address) appears in PayPal,
+and each parcel is packed and shipped by hand.
 
 ## 3. Shipping
 
@@ -26,5 +26,4 @@ Orders go out as registered **China Post ePacket / EMS** small parcels with trac
 ## 4. Build
 
 Open the product page for the pinout and example firmware, then start hacking. Stuck?
-See the [FAQ](/docs/faq/) or email `hello@tinybyte.labs`.
-
+See the [FAQ](/docs/faq/) or email `a693930096@gmail.com`.

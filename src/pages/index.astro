@@ -33,13 +33,13 @@ const steps = [
 	},
 	{
 		n: '02',
-		title: 'I ship it',
+		title: 'We ship it',
 		desc: 'Paid orders go out as registered China Post ePacket / EMS small parcels, tracked, to your address.',
 	},
 	{
 		n: '03',
 		title: 'You build',
-		desc: 'Open docs, pinouts, and example firmware are on this site. Build, hack, and tell me what to improve.',
+		desc: 'Open docs, pinouts, and example firmware are on this site. Build, hack, and tell us what to improve.',
 	},
 ];
 ---
@@ -49,15 +49,15 @@ const steps = [
 	<section class="hero">
 		<div class="container hero__grid">
 			<div>
-				<p class="kicker">Independent hardware studio</p>
+				<p class="kicker">Micro-Circuits Studio</p>
 				<h1 class="hero__title">
 					Small boards.<br />
 					Open firmware.<br />
 					<span class="accent">Shipped worldwide.</span>
 				</h1>
 				<p class="hero__lead">
-					I'm an independent hardware engineer in Shenzhen designing tiny, well-documented
-					development boards and tools — then shipping them to makers everywhere.
+					A small independent studio in Guangzhou designing tiny, well-documented
+					development boards and tools — and shipping them to makers everywhere.
 				</p>
 				<div class="hero__actions">
 					<a class="btn btn--primary" href="/products/">Browse products <span class="arrow">→</span></a>
@@ -79,7 +79,7 @@ const steps = [
 				</div>
 				<div class="terminal__body">
 					<div class="term-line"><span class="p">$</span> whoami</div>
-					<div class="term-line"><span class="out">  independent hardware engineer · shenzhen</span></div>
+					<div class="term-line"><span class="out">  micro-circuits studio · guangzhou</span></div>
 					<div class="term-line"><span class="p">$</span> ls ./products</div>
 					<div class="term-line"><span class="out">  TINY-32&nbsp;&nbsp;LOGIC-8&nbsp;&nbsp;SENSE-HAT</span></div>
 					<div class="term-line"><span class="p">$</span> cat ./status.txt</div>
@@ -95,11 +95,11 @@ const steps = [
 		<div class="container">
 			<div class="section-head">
 				<p class="kicker">About</p>
-				<h2>One person. Real hardware.</h2>
+				<h2>Small studio. Real hardware.</h2>
 				<p>
-					No venture funding, no drop-shipping, no mystery boxes. I design each board myself,
-					prototype it, write the firmware and docs, and ship it in small batches. When you buy
-					from me you're funding the next board — and getting firmware that keeps improving.
+					No venture funding, no drop-shipping, no mystery boxes. Every board is designed,
+					prototyped, and documented in-house, then built and shipped in small batches.
+					Buying from the studio funds the next board — and gets you firmware that keeps improving.
 				</p>
 			</div>
 			<div class="grid grid--3">
@@ -108,7 +108,7 @@ const steps = [
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path><circle cx="12" cy="12" r="4"></circle></svg>
 					</div>
 					<h3>Designed, not resold</h3>
-					<p>Schematic, layout, and firmware are mine — and the schematics are published for every product.</p>
+					<p>Schematics, layout, and firmware are developed in-house — and the schematics are published for every product.</p>
 				</div>
 				<div class="card">
 					<div class="card__icon">
@@ -133,8 +133,8 @@ const steps = [
 		<div class="container">
 			<div class="section-head">
 				<p class="kicker">Products</p>
-				<h2>What I'm shipping</h2>
-				<p>A focused lineup — each one exists to solve a problem I actually hit while prototyping.</p>
+				<h2>What we're shipping</h2>
+				<p>A focused lineup — each one exists to solve a problem we actually hit while prototyping.</p>
 			</div>
 			<div class="grid grid--3">
 				{PRODUCTS.map((p) => <ProductCard product={p} />)}
@@ -148,7 +148,7 @@ const steps = [
 			<div class="section-head">
 				<p class="kicker">Tools</p>
 				<h2>Free calculators</h2>
-				<p>Small utilities I use daily — now on the web, with no signup and no backend.</p>
+				<p>Small utilities we use daily — now on the web, with no signup and no backend.</p>
 			</div>
 			<div class="grid grid--3">
 				{tools.map((t) => (
@@ -175,7 +175,7 @@ const steps = [
 			<div class="section-head">
 				<p class="kicker">How it works</p>
 				<h2>No cart. No account. No fluff.</h2>
-				<p>Early stage by design — a PayPal link, a parcel, and a tracking number. It keeps my costs (and your price) low.</p>
+				<p>Early stage by design — a PayPal link, a parcel, and a tracking number. It keeps costs (and your price) low.</p>
 			</div>
 			<div class="grid grid--3">
 				{steps.map((s) => (
@@ -189,4 +189,3 @@ const steps = [
 		</div>
 	</section>
 </Base>
-

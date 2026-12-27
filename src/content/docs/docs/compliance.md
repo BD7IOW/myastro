@@ -29,8 +29,7 @@ depend on the exact product.
 - Some components and technologies are export-controlled. For most hobby dev boards this is not
   an issue, but verify for anything specialized.
 
-## My approach
+## Our approach
 
 Early boards are sold in small batches to technically capable buyers, with limitations clearly
-documented. I keep records of every order and shipment for compliance and tax purposes.
-
+documented. We keep records of every order and shipment for compliance and tax purposes.

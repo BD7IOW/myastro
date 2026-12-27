@@ -5,8 +5,8 @@ description: How payment and fulfillment work.
 
 ## Payment
 
-- **PayPal only**, for now. There are no monthly fees — you pay, and I see the order and your
-  shipping address in the PayPal dashboard.
+- **PayPal only**, for now. There are no monthly fees — orders and shipping addresses appear
+  in the PayPal dashboard.
 - **Pre-orders** use a small, fully-refundable deposit to reserve a unit from the next batch.
 - No card is stored, no account is created, and there's no shopping cart.
 
@@ -23,5 +23,4 @@ You are responsible for any import duties, VAT, or handling fees charged by your
 ## What I don't do (yet)
 
 No 17track integration, no shipping-label API, and no 3PL. Manual fulfillment keeps costs low,
-and I'll add automation only once order volume justifies it.
-
+and we'll add automation only once order volume justifies it.

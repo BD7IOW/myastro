@@ -1,4 +1,4 @@
-# TinyByte Labs — 个人电子硬件独立站
+# Micro-Circuits Studio（微电工作室）— 硬件独立站
 
 一个面向海外开发者/硬件爱好者的**个人品牌独立站**，基于 **Astro + Starlight**，纯静态部署到
 **Cloudflare Pages**。首页、产品页、文档、小工具一应俱全，收款走 PayPal 链接，物流走邮政小包手动履约。
@@ -59,11 +59,11 @@ site/
 1. **`src/site.config.ts`** — 品牌名、`url`（真实域名）、`paypal`（你的 PayPal.me/付款链接）、
    `github`、`twitter`、`email`、`location`。
 2. **`src/data/products.ts`** — 把 3 个示例产品替换成你自己的硬件（规格/引脚/BOM/价格/状态）。
-3. **`src/content/docs/docs/`** — 文档里的 `hello@tinybyte.labs` 邮箱、条款、合规说明按实际情况改。
+3. **`src/content/docs/docs/`** — 文档里的 `a693930096@gmail.com` 邮箱、条款、合规说明按实际情况改。
 4. **`src/assets/logo.svg`（文档区 Logo）与 `public/favicon.svg`（浏览器图标）** — 换成你的 Logo（保留 24×24 viewBox 即可）。
 5. **`astro.config.mjs`** — `editLink.baseUrl`（如需要）与社交图标。
 
-搜索全仓 `tinybyte` / `hello@tinybyte.labs` / `paypal.me/tinybytelabs` 即可快速定位所有占位点。
+搜索全仓 `micro-circuits` / `a693930096@gmail.com` / `paypal.me/microcircuits` 即可快速定位所有占位点。
 
 ## 部署到 Cloudflare Pages
 
@@ -78,9 +78,22 @@ site/
 | Build output directory | `dist` |
 | Node.js version | 偶数版（≥22.12，建议 22.23.4 或 24） |
 
-4. 部署后在 **Custom domains** 里绑定你的域名。
+4. 保存并部署。绑定自有域名见下文「绑定自有域名 micro-circuits.cn」。
 
 Git push 后 Pages 会自动构建部署；每次 `main` 更新即触发。
+
+## 绑定自有域名 micro-circuits.cn
+
+`.cn` 域名指向 Cloudflare Pages（海外托管），**无需 ICP 备案**（备案只针对大陆境内服务器）。
+
+1. Cloudflare 后台 → **Add a domain** → 输入 `micro-circuits.cn` → 选 Free 计划。
+2. Cloudflare 给出两个 **nameserver**（形如 `xxx.ns.cloudflare.com`）。
+3. 到你的域名注册商（阿里云 / 腾讯云 / 西部数码等）把 DNS 服务器改成这两个 nameserver。
+4. 等 Cloudflare 激活（几分钟到几小时，会邮件通知）。
+5. 回到 Pages 项目 → **Custom domains** → 添加 `micro-circuits.cn`（可选加 `www`）。
+6. Cloudflare 自动建 CNAME 记录并签发 SSL，生效后域名即指向你的静态站。
+
+`src/site.config.ts` 里的 `url` 已设为 `https://micro-circuits.cn`，绑定后 sitemap 与 canonical 会自动指向真实域名。
 
 ## 阶段路线（对应方案文档）
 

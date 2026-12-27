@@ -11,8 +11,8 @@ description: Pre-order terms, deposits, returns, and refunds.
 
 ## After shipping
 
-- If a unit arrives **dead on arrival (DOA)**, contact me within 14 days with a short description
-  and I'll repair or replace it, or refund — your choice.
+- If a unit arrives **dead on arrival (DOA)**, contact us within 14 days with a short description
+  and we'll repair or replace it, or refund — your choice.
 - I cover return shipping for DOA units.
 
 ## What's not covered
@@ -23,6 +23,5 @@ description: Pre-order terms, deposits, returns, and refunds.
 
 ## How to reach me
 
-Email `hello@tinybyte.labs` with your order date and PayPal transaction ID, and I'll sort it out.
+Email `a693930096@gmail.com` with your order date and PayPal transaction ID, and we'll sort it out.
 Keeping everything manual means a real person reads every message.
-
